@@ -63,8 +63,8 @@ function buildTasks(mode){
  let shelf=e?"Put the books in this order: blue, red, green.":n?"Put yellow first. Red is after blue. Green is last.":"Put yellow first. Red is before blue. Green is after blue.";
  let shelfOpts=e?["Red","Green","Blue"]:["Green","Red","Yellow","Blue"];
  let shelfAns=e?[2,0,1]:n?[2,3,1,0]:[2,1,3,0];
- t.push(order(shelf,shelfOpts,shelfAns,"책 정리 기록",e?"Use the book number.":n?"Add 10 to the book number.":"Double the book number and add the number of books on the shelf.","책들이 책장 위로 날아가 순서대로 놓였다.",H.shelf));
- t.push(input("Read the book number and the shelf record. What is the drawer code?",e?24:n?37:78,"서랍 열쇠","A key from the secret drawer.","서랍이 덜컥 열렸다. 안에는 작은 열쇠가 있다.",H.drawer,3));
+ t.push(order(shelf,shelfOpts,shelfAns,"책 정리 기록",e?"Use the book number.":n?"Add 10 to the book number.":"There are four books on the shelf.\nDouble the book number and add the number of books on the shelf.","책들이 책장 위로 날아가 순서대로 놓였다.",H.shelf));
+ t.push(input("Read the book number and the shelf record. What is the drawer code?",e?24:n?37:78,"서랍 열쇠","A key from the secret drawer.","서랍이 덜컥 열렸다. 안에는 작은 열쇠가 있다.",h?["책 번호와 가방의 책 정리 기록을 함께 보자.","the book number=책 번호, the number of books=책의 개수.","책 번호를 두 배로 하고, 책 정리 기록에 적힌 책의 개수를 더하자."]:H.drawer,3));
  t.push(use("Use the book number record and the drawer key.",[6,8],"도서실 기억 조각","Library memory restored.","책장 뒤 숨은 문이 천천히 열렸다.",H.use));
  // Kitchen
  let menu=e?"Buy one milk and one bread. You have 8,000 won.":n?"Buy two cups of tea and one bag of cookies. You have 7,000 won. Keep at least 1,000 won.":"Buy two cups of tea, one cake and one cold juice. You have 10,000 won. Keep at least 1,000 won.";
